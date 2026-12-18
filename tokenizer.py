@@ -1,11 +1,11 @@
-"""Split text into words and punctuation, keeping forms like 3-ти and 12/14 together."""
-
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-# Split letters before digits (бл45), but keep 12А, 3-ти and 704.269 intact.
-pattern = r"\d+(?:\.\d+)+|[^\W\d_]+(?=\d)|\w+(?:[-–‑/]\w+)*|\S"
+# splits sentences into tokens: 
+# "Python is a nice, really nice language, don't you think?" ---
+# ---> "Python", "is", "a", "nice", ",", "don", "'", "t", "you", "think", "?"
+pattern = r"\d+(?:\.\d+)+|[^\W\d_]+(?=\d)|\w+(?:[-–‑/]\w+)*|\S" # <--- monstrosity
 
 
 def tokenize(text):
@@ -13,7 +13,7 @@ def tokenize(text):
 
 
 def features(words):
-    """Describe each token by its spelling and nearby tokens."""
+    """Feature engineering"""
     tokens = [re.sub(r"\d", "#", word.lower()) for word in words]
     rows = []
     for i in range(len(words)):

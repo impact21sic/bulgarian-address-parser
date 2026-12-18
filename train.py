@@ -1,5 +1,3 @@
-"""Train an L2 logistic regression model on labeled address tokens."""
-
 import json
 import joblib
 from sklearn.feature_extraction import DictVectorizer
